@@ -47,7 +47,7 @@ Làm một mình cả hai phần của lab: phần 1 (environment, verifier) và
 
 ### Bằng chứng
 
-- Repo: https://github.com/ghism137/K5-L3A-Track3-DAY19-lonelystonie-SyntheticDatasetLab. Mã commit: chưa có lúc viết file này (code chưa được commit); sẽ ghi sau khi push.
+- Repo: https://github.com/ghism137/K5-L3A-Track3-DAY19-lonelystonie-SyntheticDatasetLab. Mã commit nộp bài: `b842ff0` (nhánh main).
 - Dữ liệu: `data/raw.jsonl` (280 lượt thô, kèm `usage` token), `data/kept.jsonl`, `data/rejected.jsonl`, `data/pairs.jsonl`, `data/stats.json`; `data/strong_model/` (12 lượt `gpt-4o` trên `t026`, `t027`, `t029`, để kiểm tra đề có giải được không); `data/strong_model_gpt-5.6-sol/` (16 lượt `gpt-5.6-sol` trên `t019`, `t026`, `t027`, `t029`: 16/16 PASS); `data/prompt_plan/` (80 lượt `gpt-4o-mini` với prompt lập kế hoạch trước, thí nghiệm riêng, không trộn vào dữ liệu chính); `data/prompt_stages/` (80 lượt, prompt chia hàm); `data/repair/` (95 lời gọi vòng sửa lỗi: 19/40 lượt FAIL được sửa; phát hiện 1 PASS giả ở `t026`, đã vá bằng cách thêm test); `data/v2_plan/` và `data/v2_plan_repair/` (phiên bản v2); `data/v2_plan_sol/` (140 lượt `gpt-5.6-sol`: 140/140 PASS); **`data/final/`** (dataset cuối: kept, rejected, pairs, stats); `data/compare.json` (so sánh các phiên bản). Báo cáo đầy đủ, kiểm tra trước khi nộp và commit nộp bài soạn sẵn: [REPORT.md](REPORT.md).
 - Tính lại số liệu (cần `.env` với `API_KEY` và `MODEL` nếu sinh lại; chấm lại từ `raw.jsonl` thì không cần):
   ```
