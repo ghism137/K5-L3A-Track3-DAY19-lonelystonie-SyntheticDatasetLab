@@ -1,0 +1,53 @@
+{
+ "id": "t015_rle_decode",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "rle_decode",
+ "prompt": "Write a Python function `rle_decode(s)` that reverses run-length encoding: the input is made of pairs <character><count>, where the count is a decimal number that may have several digits and the character is never a digit. An empty string gives an empty string.\n\nExamples:\nrle_decode(\"a3b1c2\") == \"aaabcc\"\nrle_decode(\"x10\") == \"xxxxxxxxxx\"",
+ "tests": [
+  {
+   "args": [
+    "a3b1c2"
+   ],
+   "expected": "aaabcc"
+  },
+  {
+   "args": [
+    "x10"
+   ],
+   "expected": "xxxxxxxxxx"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "a1"
+   ],
+   "expected": "a"
+  },
+  {
+   "args": [
+    "a2b2a2"
+   ],
+   "expected": "aabbaa"
+  },
+  {
+   "args": [
+    "z12y3"
+   ],
+   "expected": "zzzzzzzzzzzzyyy"
+  },
+  {
+   "args": [
+    "q0w1"
+   ],
+   "expected": "w"
+  }
+ ],
+ "reference": "import re\n\ndef rle_decode(s):\n    return ''.join(c * int(n) for c, n in re.findall(r'(\\D)(\\d+)', s))\n"
+}

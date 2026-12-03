@@ -1,0 +1,15 @@
+{
+  "id": "t001_reverse_words",
+  "categories": ["text"],
+  "entry_point": "reverse_words",
+  "prompt": "Write a Python function `reverse_words(s)` that returns the words of string `s` in reverse order, joined by a single space. Words are separated by any amount of whitespace; leading/trailing whitespace is ignored.\n\nExamples:\nreverse_words(\"hello world\") == \"world hello\"\nreverse_words(\"one\") == \"one\"",
+  "tests": [
+    {"args": ["hello world"], "expected": "world hello"},
+    {"args": ["one"], "expected": "one"},
+    {"args": [""], "expected": ""},
+    {"args": ["  a   b "], "expected": "b a"},
+    {"args": ["the quick  brown fox"], "expected": "fox brown quick the"},
+    {"args": ["\tx\ny  z"], "expected": "z y x"}
+  ],
+  "reference": "def reverse_words(s):\n    return ' '.join(reversed(s.split()))\n"
+}

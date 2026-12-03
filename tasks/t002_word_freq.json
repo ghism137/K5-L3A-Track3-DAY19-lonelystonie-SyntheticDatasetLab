@@ -1,0 +1,15 @@
+{
+  "id": "t002_word_freq",
+  "categories": ["text"],
+  "entry_point": "word_freq",
+  "prompt": "Write a Python function `word_freq(text)` that returns a dict mapping each word to how many times it appears in `text`. A word is a maximal run of English letters (a-z, A-Z); everything else (digits, punctuation, spaces) separates words. Words are compared case-insensitively and the keys are lowercase.\n\nExample:\nword_freq(\"The cat, the DOG.\") == {\"the\": 2, \"cat\": 1, \"dog\": 1}",
+  "tests": [
+    {"args": ["The cat, the DOG."], "expected": {"the": 2, "cat": 1, "dog": 1}},
+    {"args": [""], "expected": {}},
+    {"args": ["a a a"], "expected": {"a": 3}},
+    {"args": ["it's 2 o'clock"], "expected": {"it": 1, "s": 1, "o": 1, "clock": 1}},
+    {"args": ["Go! go? GO..."], "expected": {"go": 3}},
+    {"args": ["abc123abc"], "expected": {"abc": 2}}
+  ],
+  "reference": "import re\n\ndef word_freq(text):\n    out = {}\n    for w in re.findall(r'[a-z]+', text.lower()):\n        out[w] = out.get(w, 0) + 1\n    return out\n"
+}

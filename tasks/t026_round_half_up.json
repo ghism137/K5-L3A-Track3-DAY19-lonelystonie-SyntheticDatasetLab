@@ -1,0 +1,130 @@
+{
+ "id": "t026_round_half_up",
+ "categories": [
+  "math"
+ ],
+ "entry_point": "round_half_up",
+ "prompt": "Write a Python function `round_half_up(x, n)` that rounds the number `x` to `n` decimal places (n >= 0) using \"round half away from zero\": a tie goes to the larger magnitude. Treat `x` as the exact decimal number you see when it is printed (so 2.675 is exactly 2.675, not the binary float value). Return a float.\n\nExamples:\nround_half_up(2.5, 0) == 3.0\nround_half_up(-2.5, 0) == -3.0",
+ "tests": [
+  {
+   "args": [
+    2.675,
+    2
+   ],
+   "expected": 2.68
+  },
+  {
+   "args": [
+    2.5,
+    0
+   ],
+   "expected": 3.0
+  },
+  {
+   "args": [
+    -2.5,
+    0
+   ],
+   "expected": -3.0
+  },
+  {
+   "args": [
+    0.125,
+    2
+   ],
+   "expected": 0.13
+  },
+  {
+   "args": [
+    1.005,
+    2
+   ],
+   "expected": 1.01
+  },
+  {
+   "args": [
+    -1.005,
+    2
+   ],
+   "expected": -1.01
+  },
+  {
+   "args": [
+    3.14159,
+    3
+   ],
+   "expected": 3.142
+  },
+  {
+   "args": [
+    10,
+    2
+   ],
+   "expected": 10.0
+  },
+  {
+   "args": [
+    0.5,
+    0
+   ],
+   "expected": 1.0
+  },
+  {
+   "args": [
+    -0.5,
+    0
+   ],
+   "expected": -1.0
+  },
+  {
+   "args": [
+    1.45,
+    1
+   ],
+   "expected": 1.5
+  },
+  {
+   "args": [
+    2.0,
+    3
+   ],
+   "expected": 2.0
+  },
+  {
+   "args": [
+    1.0049,
+    2
+   ],
+   "expected": 1.0
+  },
+  {
+   "args": [
+    2.6749,
+    2
+   ],
+   "expected": 2.67
+  },
+  {
+   "args": [
+    0.12499,
+    2
+   ],
+   "expected": 0.12
+  },
+  {
+   "args": [
+    1.4999,
+    0
+   ],
+   "expected": 1.0
+  },
+  {
+   "args": [
+    -1.0049,
+    2
+   ],
+   "expected": -1.0
+  }
+ ],
+ "reference": "from decimal import Decimal, ROUND_HALF_UP\n\ndef round_half_up(x, n):\n    q = Decimal(1).scaleb(-n)\n    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))\n"
+}

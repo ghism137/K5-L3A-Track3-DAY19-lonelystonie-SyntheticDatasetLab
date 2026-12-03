@@ -1,0 +1,77 @@
+{
+ "id": "t020_valid_ipv4",
+ "categories": [
+  "parsing"
+ ],
+ "entry_point": "valid_ipv4",
+ "prompt": "Write a Python function `valid_ipv4(s)` that returns True if `s` is a valid IPv4 address: exactly four parts separated by dots, each part a decimal number from 0 to 255 written with digits only and without leading zeros (\"0\" itself is fine).\n\nExamples:\nvalid_ipv4(\"192.168.1.1\") == True\nvalid_ipv4(\"256.1.1.1\") == False",
+ "tests": [
+  {
+   "args": [
+    "192.168.1.1"
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "256.1.1.1"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "0.0.0.0"
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "1.2.3"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "1.2.3.4.5"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "01.2.3.4"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "1.2.3.a"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    ""
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "255.255.255.255"
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "1..2.3"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "-1.2.3.4"
+   ],
+   "expected": false
+  }
+ ],
+ "reference": "def valid_ipv4(s):\n    p = s.split('.')\n    if len(p) != 4: return False\n    for x in p:\n        if not x.isdigit() or not x.isascii(): return False\n        if len(x) > 1 and x[0] == '0': return False\n        if int(x) > 255: return False\n    return True\n"
+}

@@ -1,0 +1,100 @@
+{
+ "id": "t008_flatten",
+ "categories": [
+  "data-structure"
+ ],
+ "entry_point": "flatten",
+ "prompt": "Write a Python function `flatten(lst)` that takes an arbitrarily nested list of integers and returns a single flat list with the integers in their original left-to-right order.\n\nExamples:\nflatten([1, [2, [3, 4]], 5]) == [1, 2, 3, 4, 5]\nflatten([]) == []",
+ "tests": [
+  {
+   "args": [
+    [
+     1,
+     [
+      2,
+      [
+       3,
+       4
+      ]
+     ],
+     5
+    ]
+   ],
+   "expected": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     [],
+     [
+      []
+     ]
+    ]
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "expected": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "args": [
+    [
+     [
+      [
+       [
+        7
+       ]
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    7
+   ]
+  },
+  {
+   "args": [
+    [
+     0,
+     [
+      -1,
+      [
+       -2
+      ]
+     ],
+     3
+    ]
+   ],
+   "expected": [
+    0,
+    -1,
+    -2,
+    3
+   ]
+  }
+ ],
+ "reference": "def flatten(lst):\n    out = []\n    for x in lst:\n        if isinstance(x, list): out.extend(flatten(x))\n        else: out.append(x)\n    return out\n"
+}

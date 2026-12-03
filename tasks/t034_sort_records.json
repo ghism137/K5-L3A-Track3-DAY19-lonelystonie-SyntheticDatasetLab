@@ -1,0 +1,366 @@
+{
+ "id": "t034_sort_records",
+ "categories": [
+  "data-structure"
+ ],
+ "entry_point": "sort_records",
+ "prompt": "Write a Python function `sort_records(records, keys)`. `records` is a list of dicts. `keys` is a list of [field, direction] pairs where direction is \"asc\" or \"desc\"; sort by the first key, then break ties by the second key, and so on. A record that is missing the field, or has None as its value, always goes AFTER all records that have a value for that field, whatever the direction. Records that tie on every key keep their original relative order. Return a new list; do not modify the input.\n\nExample:\nsort_records([{\"n\": 2}, {\"n\": 1}, {}], [[\"n\", \"asc\"]]) == [{\"n\": 1}, {\"n\": 2}, {}]\nsort_records([{\"n\": 2}, {\"n\": 1}, {}], [[\"n\", \"desc\"]]) == [{\"n\": 2}, {\"n\": 1}, {}]",
+ "tests": [
+  {
+   "args": [
+    [
+     {
+      "n": 2
+     },
+     {
+      "n": 1
+     },
+     {}
+    ],
+    [
+     [
+      "n",
+      "asc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "n": 1
+    },
+    {
+     "n": 2
+    },
+    {}
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "n": 2
+     },
+     {
+      "n": 1
+     },
+     {}
+    ],
+    [
+     [
+      "n",
+      "desc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "n": 2
+    },
+    {
+     "n": 1
+    },
+    {}
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "a": 1,
+      "b": "x"
+     },
+     {
+      "a": 1,
+      "b": "y"
+     },
+     {
+      "a": 0,
+      "b": "z"
+     }
+    ],
+    [
+     [
+      "a",
+      "desc"
+     ],
+     [
+      "b",
+      "desc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "a": 1,
+     "b": "y"
+    },
+    {
+     "a": 1,
+     "b": "x"
+    },
+    {
+     "a": 0,
+     "b": "z"
+    }
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "a": 1,
+      "b": "x"
+     },
+     {
+      "a": 1,
+      "b": "y"
+     },
+     {
+      "a": 0,
+      "b": "z"
+     }
+    ],
+    [
+     [
+      "a",
+      "asc"
+     ],
+     [
+      "b",
+      "desc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "a": 0,
+     "b": "z"
+    },
+    {
+     "a": 1,
+     "b": "y"
+    },
+    {
+     "a": 1,
+     "b": "x"
+    }
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "a": null,
+      "i": 1
+     },
+     {
+      "a": 5,
+      "i": 2
+     },
+     {
+      "a": null,
+      "i": 3
+     },
+     {
+      "i": 4
+     }
+    ],
+    [
+     [
+      "a",
+      "asc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "a": 5,
+     "i": 2
+    },
+    {
+     "a": null,
+     "i": 1
+    },
+    {
+     "a": null,
+     "i": 3
+    },
+    {
+     "i": 4
+    }
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "a": null,
+      "i": 1
+     },
+     {
+      "a": 5,
+      "i": 2
+     },
+     {
+      "a": 3,
+      "i": 3
+     },
+     {
+      "i": 4
+     }
+    ],
+    [
+     [
+      "a",
+      "desc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "a": 5,
+     "i": 2
+    },
+    {
+     "a": 3,
+     "i": 3
+    },
+    {
+     "a": null,
+     "i": 1
+    },
+    {
+     "i": 4
+    }
+   ]
+  },
+  {
+   "args": [
+    [],
+    [
+     [
+      "a",
+      "asc"
+     ]
+    ]
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     {
+      "i": 1
+     },
+     {
+      "i": 2
+     },
+     {
+      "i": 3
+     }
+    ],
+    []
+   ],
+   "expected": [
+    {
+     "i": 1
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 3
+    }
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "k": 1,
+      "i": 1
+     },
+     {
+      "k": 1,
+      "i": 2
+     },
+     {
+      "k": 1,
+      "i": 3
+     }
+    ],
+    [
+     [
+      "k",
+      "desc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "k": 1,
+     "i": 1
+    },
+    {
+     "k": 1,
+     "i": 2
+    },
+    {
+     "k": 1,
+     "i": 3
+    }
+   ]
+  },
+  {
+   "args": [
+    [
+     {
+      "n": "b",
+      "m": null
+     },
+     {
+      "n": "a",
+      "m": 2
+     },
+     {
+      "n": "a",
+      "m": 1
+     },
+     {
+      "n": "b",
+      "m": 5
+     }
+    ],
+    [
+     [
+      "n",
+      "asc"
+     ],
+     [
+      "m",
+      "desc"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "n": "a",
+     "m": 2
+    },
+    {
+     "n": "a",
+     "m": 1
+    },
+    {
+     "n": "b",
+     "m": 5
+    },
+    {
+     "n": "b",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "reference": "def sort_records(records, keys):\n    rs = list(records)\n    for field, direction in reversed(keys):\n        present = [r for r in rs if r.get(field) is not None]\n        absent = [r for r in rs if r.get(field) is None]\n        present.sort(key=lambda r: r[field], reverse=(direction == 'desc'))\n        rs = present + absent\n    return rs\n"
+}

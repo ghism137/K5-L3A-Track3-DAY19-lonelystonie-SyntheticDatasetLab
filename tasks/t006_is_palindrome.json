@@ -1,0 +1,59 @@
+{
+ "id": "t006_is_palindrome",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "is_palindrome",
+ "prompt": "Write a Python function `is_palindrome(s)` that returns True if string `s` reads the same forwards and backwards, considering only letters and digits and ignoring case. An empty string is a palindrome.\n\nExamples:\nis_palindrome(\"A man, a plan, a canal: Panama\") == True\nis_palindrome(\"hello\") == False",
+ "tests": [
+  {
+   "args": [
+    "A man, a plan, a canal: Panama"
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "hello"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    ""
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "a"
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "No 'x' in Nixon"
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    "ab"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    "0P"
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    ".,"
+   ],
+   "expected": true
+  }
+ ],
+ "reference": "def is_palindrome(s):\n    t = [c.lower() for c in s if c.isalnum()]\n    return t == t[::-1]\n"
+}

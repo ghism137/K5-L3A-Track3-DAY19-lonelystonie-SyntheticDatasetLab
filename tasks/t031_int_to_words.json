@@ -1,0 +1,125 @@
+{
+ "id": "t031_int_to_words",
+ "categories": [
+  "math"
+ ],
+ "entry_point": "int_to_words",
+ "prompt": "Write a Python function `int_to_words(n)` that spells out an integer 0 <= n <= 999,999,999 in English, all lowercase. Rules: words separated by single spaces; numbers from 21 to 99 that are not multiples of ten use a hyphen (\"twenty-one\", \"ninety-nine\"); do NOT use the word \"and\"; use \"hundred\", \"thousand\" and \"million\"; zero is \"zero\"; a scale word is omitted when its group is zero.\n\nExamples:\nint_to_words(123) == \"one hundred twenty-three\"\nint_to_words(1000) == \"one thousand\"",
+ "tests": [
+  {
+   "args": [
+    0
+   ],
+   "expected": "zero"
+  },
+  {
+   "args": [
+    5
+   ],
+   "expected": "five"
+  },
+  {
+   "args": [
+    13
+   ],
+   "expected": "thirteen"
+  },
+  {
+   "args": [
+    20
+   ],
+   "expected": "twenty"
+  },
+  {
+   "args": [
+    21
+   ],
+   "expected": "twenty-one"
+  },
+  {
+   "args": [
+    100
+   ],
+   "expected": "one hundred"
+  },
+  {
+   "args": [
+    101
+   ],
+   "expected": "one hundred one"
+  },
+  {
+   "args": [
+    110
+   ],
+   "expected": "one hundred ten"
+  },
+  {
+   "args": [
+    999
+   ],
+   "expected": "nine hundred ninety-nine"
+  },
+  {
+   "args": [
+    1000
+   ],
+   "expected": "one thousand"
+  },
+  {
+   "args": [
+    1001
+   ],
+   "expected": "one thousand one"
+  },
+  {
+   "args": [
+    12345
+   ],
+   "expected": "twelve thousand three hundred forty-five"
+  },
+  {
+   "args": [
+    100000
+   ],
+   "expected": "one hundred thousand"
+  },
+  {
+   "args": [
+    1000000
+   ],
+   "expected": "one million"
+  },
+  {
+   "args": [
+    1234567
+   ],
+   "expected": "one million two hundred thirty-four thousand five hundred sixty-seven"
+  },
+  {
+   "args": [
+    999999999
+   ],
+   "expected": "nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine"
+  },
+  {
+   "args": [
+    40
+   ],
+   "expected": "forty"
+  },
+  {
+   "args": [
+    1010
+   ],
+   "expected": "one thousand ten"
+  },
+  {
+   "args": [
+    800000
+   ],
+   "expected": "eight hundred thousand"
+  }
+ ],
+ "reference": "def int_to_words(n):\n    ones = ('zero one two three four five six seven eight nine ten eleven twelve '\n            'thirteen fourteen fifteen sixteen seventeen eighteen nineteen').split()\n    tens = '_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()\n    def below1000(x):\n        parts = []\n        if x >= 100:\n            parts.append(ones[x // 100] + ' hundred')\n            x %= 100\n        if x >= 20:\n            t = tens[x // 10]\n            x %= 10\n            parts.append(t + ('-' + ones[x] if x else ''))\n        elif x > 0:\n            parts.append(ones[x])\n        return ' '.join(parts)\n    if n == 0:\n        return 'zero'\n    parts = []\n    for div, name in ((10 ** 6, 'million'), (1000, 'thousand'), (1, '')):\n        q = n // div\n        n %= div\n        if q:\n            parts.append(below1000(q) + (' ' + name if name else ''))\n    return ' '.join(parts)\n"
+}

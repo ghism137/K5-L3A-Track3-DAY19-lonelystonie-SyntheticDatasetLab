@@ -1,0 +1,129 @@
+{
+ "id": "t035_compress_ranges",
+ "categories": [
+  "math"
+ ],
+ "entry_point": "compress_ranges",
+ "prompt": "Write a Python function `compress_ranges(nums)` that takes a list of integers (any order, duplicates possible) and returns a string describing the sorted distinct values. Each maximal run of consecutive integers of length 3 or more is written as \"first-last\"; shorter runs (one or two numbers) are written as separate numbers. Parts are joined with \",\" and no spaces. An empty list gives \"\". Negative numbers are written normally (a run from -5 to -3 is \"-5--3\").\n\nExamples:\ncompress_ranges([1, 2, 3, 5, 7, 8]) == \"1-3,5,7,8\"\ncompress_ranges([]) == \"\"",
+ "tests": [
+  {
+   "args": [
+    [
+     1,
+     2,
+     3,
+     5,
+     7,
+     8
+    ]
+   ],
+   "expected": "1-3,5,7,8"
+  },
+  {
+   "args": [
+    []
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    [
+     5
+    ]
+   ],
+   "expected": "5"
+  },
+  {
+   "args": [
+    [
+     3,
+     1,
+     2
+    ]
+   ],
+   "expected": "1-3"
+  },
+  {
+   "args": [
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "expected": "1-3"
+  },
+  {
+   "args": [
+    [
+     -5,
+     -4,
+     -3
+    ]
+   ],
+   "expected": "-5--3"
+  },
+  {
+   "args": [
+    [
+     -1,
+     0,
+     1,
+     2
+    ]
+   ],
+   "expected": "-1-2"
+  },
+  {
+   "args": [
+    [
+     1,
+     2
+    ]
+   ],
+   "expected": "1,2"
+  },
+  {
+   "args": [
+    [
+     10,
+     8,
+     9,
+     20,
+     21,
+     30
+    ]
+   ],
+   "expected": "8-10,20,21,30"
+  },
+  {
+   "args": [
+    [
+     0,
+     2,
+     4
+    ]
+   ],
+   "expected": "0,2,4"
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11
+    ]
+   ],
+   "expected": "1-5,7,9-11"
+  }
+ ],
+ "reference": "def compress_ranges(nums):\n    xs = sorted(set(nums))\n    out, i = [], 0\n    while i < len(xs):\n        j = i\n        while j + 1 < len(xs) and xs[j + 1] == xs[j] + 1:\n            j += 1\n        if j - i >= 2:\n            out.append('%d-%d' % (xs[i], xs[j]))\n        else:\n            out.extend(str(x) for x in xs[i:j + 1])\n        i = j + 1\n    return ','.join(out)\n"
+}

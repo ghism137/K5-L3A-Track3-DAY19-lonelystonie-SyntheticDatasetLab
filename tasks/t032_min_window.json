@@ -1,0 +1,81 @@
+{
+ "id": "t032_min_window",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "min_window",
+ "prompt": "Write a Python function `min_window(s, t)` that returns the shortest substring of `s` that contains every character of `t`, counting multiplicity (if `t` has two \"a\" the window needs at least two \"a\"). If several shortest windows exist return the leftmost one. If no window exists, or `t` is empty, return an empty string.\n\nExamples:\nmin_window(\"ADOBECODEBANC\", \"ABC\") == \"BANC\"\nmin_window(\"a\", \"aa\") == \"\"",
+ "tests": [
+  {
+   "args": [
+    "ADOBECODEBANC",
+    "ABC"
+   ],
+   "expected": "BANC"
+  },
+  {
+   "args": [
+    "a",
+    "a"
+   ],
+   "expected": "a"
+  },
+  {
+   "args": [
+    "a",
+    "aa"
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "aa",
+    "aa"
+   ],
+   "expected": "aa"
+  },
+  {
+   "args": [
+    "ab",
+    "b"
+   ],
+   "expected": "b"
+  },
+  {
+   "args": [
+    "abc",
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "cabwefgewcwaefgcf",
+    "cae"
+   ],
+   "expected": "cwae"
+  },
+  {
+   "args": [
+    "abcabc",
+    "cba"
+   ],
+   "expected": "abc"
+  },
+  {
+   "args": [
+    "",
+    "a"
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "aaflslflsldkalskaaa",
+    "aaa"
+   ],
+   "expected": "aaa"
+  }
+ ],
+ "reference": "from collections import Counter\n\ndef min_window(s, t):\n    if not t:\n        return ''\n    need = Counter(t)\n    missing = len(t)\n    best = (float('inf'), 0, 0)\n    l = 0\n    for r, c in enumerate(s):\n        if need[c] > 0:\n            missing -= 1\n        need[c] -= 1\n        if missing == 0:\n            while need[s[l]] < 0:\n                need[s[l]] += 1\n                l += 1\n            if r - l + 1 < best[0]:\n                best = (r - l + 1, l, r + 1)\n            need[s[l]] += 1\n            missing += 1\n            l += 1\n    return s[best[1]:best[2]] if best[0] != float('inf') else ''\n"
+}

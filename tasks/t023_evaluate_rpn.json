@@ -1,0 +1,102 @@
+{
+ "id": "t023_evaluate_rpn",
+ "categories": [
+  "parsing",
+  "math"
+ ],
+ "entry_point": "evaluate_rpn",
+ "prompt": "Write a Python function `evaluate_rpn(tokens)` that evaluates an arithmetic expression in Reverse Polish Notation. `tokens` is a list of strings: integers (possibly negative, like \"-3\") and the operators \"+\", \"-\", \"*\", \"/\". Division of integers truncates toward zero. Return an int. The expression is always valid.\n\nExamples:\nevaluate_rpn([\"2\", \"1\", \"+\", \"3\", \"*\"]) == 9\nevaluate_rpn([\"7\", \"-2\", \"/\"]) == -3",
+ "tests": [
+  {
+   "args": [
+    [
+     "2",
+     "1",
+     "+",
+     "3",
+     "*"
+    ]
+   ],
+   "expected": 9
+  },
+  {
+   "args": [
+    [
+     "7",
+     "-2",
+     "/"
+    ]
+   ],
+   "expected": -3
+  },
+  {
+   "args": [
+    [
+     "4",
+     "13",
+     "5",
+     "/",
+     "+"
+    ]
+   ],
+   "expected": 6
+  },
+  {
+   "args": [
+    [
+     "5"
+    ]
+   ],
+   "expected": 5
+  },
+  {
+   "args": [
+    [
+     "-3"
+    ]
+   ],
+   "expected": -3
+  },
+  {
+   "args": [
+    [
+     "10",
+     "6",
+     "9",
+     "3",
+     "+",
+     "-11",
+     "*",
+     "/",
+     "*",
+     "17",
+     "+",
+     "5",
+     "+"
+    ]
+   ],
+   "expected": 22
+  },
+  {
+   "args": [
+    [
+     "3",
+     "4",
+     "-"
+    ]
+   ],
+   "expected": -1
+  },
+  {
+   "args": [
+    [
+     "-7",
+     "2",
+     "/"
+    ]
+   ],
+   "expected": -3
+  }
+ ],
+ "reference": "def evaluate_rpn(tokens):\n    st = []\n    for t in tokens:\n        if t in ('+', '-', '*', '/'):\n            b, a = st.pop(), st.pop()\n            if t == '+': st.append(a + b)\n            elif t == '-': st.append(a - b)\n            elif t == '*': st.append(a * b)\n            else: st.append(int(a / b))\n        else:\n            st.append(int(t))\n    return st[0]\n"
+}

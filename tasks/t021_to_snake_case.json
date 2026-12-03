@@ -1,0 +1,71 @@
+{
+ "id": "t021_to_snake_case",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "to_snake_case",
+ "prompt": "Write a Python function `to_snake_case(s)` that converts a camelCase or PascalCase identifier to snake_case (all lowercase, words separated by `_`). A run of capital letters is one word, except that its last capital starts a new word when followed by a lowercase letter. Digits stay attached to the word before them. A string that is already snake_case is returned unchanged.\n\nExamples:\nto_snake_case(\"camelCase\") == \"camel_case\"\nto_snake_case(\"HTTPServer\") == \"http_server\"",
+ "tests": [
+  {
+   "args": [
+    "camelCase"
+   ],
+   "expected": "camel_case"
+  },
+  {
+   "args": [
+    "HTTPServer"
+   ],
+   "expected": "http_server"
+  },
+  {
+   "args": [
+    "getHTTPResponseCode"
+   ],
+   "expected": "get_http_response_code"
+  },
+  {
+   "args": [
+    "already_snake"
+   ],
+   "expected": "already_snake"
+  },
+  {
+   "args": [
+    "simple"
+   ],
+   "expected": "simple"
+  },
+  {
+   "args": [
+    "parseXML2"
+   ],
+   "expected": "parse_xml2"
+  },
+  {
+   "args": [
+    "PascalCaseName"
+   ],
+   "expected": "pascal_case_name"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "a"
+   ],
+   "expected": "a"
+  },
+  {
+   "args": [
+    "ABC"
+   ],
+   "expected": "abc"
+  }
+ ],
+ "reference": "import re\n\ndef to_snake_case(s):\n    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', '_', s).lower()\n"
+}

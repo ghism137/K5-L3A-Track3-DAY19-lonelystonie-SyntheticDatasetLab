@@ -1,0 +1,17 @@
+{
+  "id": "t005_parse_duration",
+  "categories": ["parsing", "math"],
+  "entry_point": "parse_duration",
+  "prompt": "Write a Python function `parse_duration(s)` that converts a duration string into total seconds (an int). The string is a concatenation of parts like `<number><unit>` where unit is `h` (hours), `m` (minutes) or `s` (seconds); any subset of parts may appear, always in the order h, m, s. An empty string is 0.\n\nExamples:\nparse_duration(\"1h30m\") == 5400\nparse_duration(\"45s\") == 45",
+  "tests": [
+    {"args": ["1h30m"], "expected": 5400},
+    {"args": ["45s"], "expected": 45},
+    {"args": [""], "expected": 0},
+    {"args": ["2m5s"], "expected": 125},
+    {"args": ["1h1m1s"], "expected": 3661},
+    {"args": ["10h"], "expected": 36000},
+    {"args": ["90m"], "expected": 5400},
+    {"args": ["100s"], "expected": 100}
+  ],
+  "reference": "import re\n\ndef parse_duration(s):\n    mult = {'h': 3600, 'm': 60, 's': 1}\n    return sum(int(n) * mult[u] for n, u in re.findall(r'(\\d+)([hms])', s))\n"
+}

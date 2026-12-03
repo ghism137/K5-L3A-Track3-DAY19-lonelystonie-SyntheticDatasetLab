@@ -1,0 +1,72 @@
+{
+ "id": "t013_longest_common_prefix",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "longest_common_prefix",
+ "prompt": "Write a Python function `longest_common_prefix(strs)` that returns the longest string that is a prefix of every string in the list `strs`. It returns an empty string if there is none or the list is empty.\n\nExamples:\nlongest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nlongest_common_prefix([\"dog\", \"car\"]) == \"\"",
+ "tests": [
+  {
+   "args": [
+    [
+     "flower",
+     "flow",
+     "flight"
+    ]
+   ],
+   "expected": "fl"
+  },
+  {
+   "args": [
+    [
+     "dog",
+     "car"
+    ]
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    []
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    [
+     "alone"
+    ]
+   ],
+   "expected": "alone"
+  },
+  {
+   "args": [
+    [
+     "abc",
+     "abc",
+     "abc"
+    ]
+   ],
+   "expected": "abc"
+  },
+  {
+   "args": [
+    [
+     "",
+     "abc"
+    ]
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    [
+     "ab",
+     "abc"
+    ]
+   ],
+   "expected": "ab"
+  }
+ ],
+ "reference": "import os\n\ndef longest_common_prefix(strs):\n    return os.path.commonprefix(strs)\n"
+}

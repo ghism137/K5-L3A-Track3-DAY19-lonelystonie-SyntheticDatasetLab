@@ -1,0 +1,53 @@
+{
+ "id": "t014_rle_encode",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "rle_encode",
+ "prompt": "Write a Python function `rle_encode(s)` that run-length encodes string `s`: each run of the same character becomes the character followed by the run length (even when the length is 1). `s` contains no digits. An empty string gives an empty string.\n\nExamples:\nrle_encode(\"aaabcc\") == \"a3b1c2\"\nrle_encode(\"\") == \"\"",
+ "tests": [
+  {
+   "args": [
+    "aaabcc"
+   ],
+   "expected": "a3b1c2"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "a"
+   ],
+   "expected": "a1"
+  },
+  {
+   "args": [
+    "abc"
+   ],
+   "expected": "a1b1c1"
+  },
+  {
+   "args": [
+    "zzzzzzzzzzzz"
+   ],
+   "expected": "z12"
+  },
+  {
+   "args": [
+    "aabbaa"
+   ],
+   "expected": "a2b2a2"
+  },
+  {
+   "args": [
+    "xyyx"
+   ],
+   "expected": "x1y2x1"
+  }
+ ],
+ "reference": "from itertools import groupby\n\ndef rle_encode(s):\n    return ''.join(c + str(len(list(g))) for c, g in groupby(s))\n"
+}

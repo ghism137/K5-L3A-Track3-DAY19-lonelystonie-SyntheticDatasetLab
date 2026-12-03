@@ -1,0 +1,37 @@
+{
+ "runs": 12,
+ "pass": 7,
+ "fail": 5,
+ "tasks": 3,
+ "all_pass": 1,
+ "all_fail": 0,
+ "mixed": 2,
+ "pairs": 2,
+ "fail_reasons": {
+  "wrong_answer": 3,
+  "exception": 2
+ },
+ "fail_kinds": {
+  "wrong_answer": 3,
+  "ValueError": 1,
+  "IndexError": 1
+ },
+ "by_category": {
+  "math": {
+   "tasks": 2,
+   "runs": 8,
+   "pass": 3,
+   "all_pass": 0,
+   "all_fail": 0,
+   "mixed": 2
+  },
+  "parsing": {
+   "tasks": 2,
+   "runs": 8,
+   "pass": 5,
+   "all_pass": 1,
+   "all_fail": 0,
+   "mixed": 1
+  }
+ }
+}

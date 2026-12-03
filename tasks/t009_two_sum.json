@@ -1,0 +1,100 @@
+{
+ "id": "t009_two_sum",
+ "categories": [
+  "data-structure"
+ ],
+ "entry_point": "two_sum",
+ "prompt": "Write a Python function `two_sum(nums, target)` that returns [i, j] with i < j such that nums[i] + nums[j] == target. If several pairs work, return the one with the smallest i, and for that i the smallest j. If no pair exists, return an empty list.\n\nExamples:\ntwo_sum([2, 7, 11, 15], 9) == [0, 1]\ntwo_sum([1, 2], 10) == []",
+ "tests": [
+  {
+   "args": [
+    [
+     2,
+     7,
+     11,
+     15
+    ],
+    9
+   ],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    [
+     1,
+     2
+    ],
+    10
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     3,
+     3
+    ],
+    6
+   ],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    [],
+    0
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     1,
+     5,
+     5,
+     1
+    ],
+    6
+   ],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    [
+     -1,
+     -2,
+     -3
+    ],
+    -5
+   ],
+   "expected": [
+    1,
+    2
+   ]
+  },
+  {
+   "args": [
+    [
+     0,
+     4,
+     3,
+     0
+    ],
+    0
+   ],
+   "expected": [
+    0,
+    3
+   ]
+  }
+ ],
+ "reference": "def two_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n"
+}

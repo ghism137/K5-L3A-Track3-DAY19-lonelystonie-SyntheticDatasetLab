@@ -1,0 +1,18 @@
+{
+  "id": "t004_is_balanced",
+  "categories": ["data-structure"],
+  "entry_point": "is_balanced",
+  "prompt": "Write a Python function `is_balanced(s)` that returns True if the brackets (), [] and {} in string `s` are correctly nested and matched, otherwise False. All other characters are ignored. An empty string is balanced.\n\nExamples:\nis_balanced(\"([]{})\") == True\nis_balanced(\"(]\") == False",
+  "tests": [
+    {"args": ["([]{})"], "expected": true},
+    {"args": ["(]"], "expected": false},
+    {"args": [""], "expected": true},
+    {"args": ["((("], "expected": false},
+    {"args": [")("], "expected": false},
+    {"args": ["a(b[c]{d}e)f"], "expected": true},
+    {"args": ["{[}]"], "expected": false},
+    {"args": ["no brackets here"], "expected": true},
+    {"args": ["())"], "expected": false}
+  ],
+  "reference": "def is_balanced(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n"
+}

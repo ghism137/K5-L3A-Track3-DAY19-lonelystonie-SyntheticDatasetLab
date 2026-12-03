@@ -1,0 +1,117 @@
+{
+ "id": "t012_group_anagrams",
+ "categories": [
+  "data-structure"
+ ],
+ "entry_point": "group_anagrams",
+ "prompt": "Write a Python function `group_anagrams(words)` that groups words that are anagrams of each other. Return a list of groups; words inside each group are sorted alphabetically, and the groups are ordered alphabetically by their first word.\n\nExample:\ngroup_anagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]) == [[\"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]\ngroup_anagrams([]) == []",
+ "tests": [
+  {
+   "args": [
+    [
+     "eat",
+     "tea",
+     "tan",
+     "ate",
+     "nat",
+     "bat"
+    ]
+   ],
+   "expected": [
+    [
+     "ate",
+     "eat",
+     "tea"
+    ],
+    [
+     "bat"
+    ],
+    [
+     "nat",
+     "tan"
+    ]
+   ]
+  },
+  {
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     "a"
+    ]
+   ],
+   "expected": [
+    [
+     "a"
+    ]
+   ]
+  },
+  {
+   "args": [
+    [
+     "ab",
+     "ba",
+     "abc",
+     "cab",
+     "bca",
+     "x"
+    ]
+   ],
+   "expected": [
+    [
+     "ab",
+     "ba"
+    ],
+    [
+     "abc",
+     "bca",
+     "cab"
+    ],
+    [
+     "x"
+    ]
+   ]
+  },
+  {
+   "args": [
+    [
+     "listen",
+     "silent",
+     "enlist",
+     "google",
+     "gogole"
+    ]
+   ],
+   "expected": [
+    [
+     "enlist",
+     "listen",
+     "silent"
+    ],
+    [
+     "gogole",
+     "google"
+    ]
+   ]
+  },
+  {
+   "args": [
+    [
+     "",
+     ""
+    ]
+   ],
+   "expected": [
+    [
+     "",
+     ""
+    ]
+   ]
+  }
+ ],
+ "reference": "def group_anagrams(words):\n    d = {}\n    for w in words:\n        d.setdefault(''.join(sorted(w)), []).append(w)\n    return sorted(sorted(g) for g in d.values())\n"
+}

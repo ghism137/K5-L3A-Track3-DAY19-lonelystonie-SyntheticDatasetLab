@@ -1,0 +1,196 @@
+{
+ "id": "t033_topo_order",
+ "categories": [
+  "graph"
+ ],
+ "entry_point": "topo_order",
+ "prompt": "Write a Python function `topo_order(n, edges)` for a directed graph with nodes 0..n-1. Each edge [a, b] means node a must come before node b. Return the topological order that is lexicographically smallest (whenever several nodes are available, always take the smallest number first). If the graph has a cycle, return an empty list. Duplicate edges are possible. n = 0 gives [].\n\nExamples:\ntopo_order(3, [[2, 0], [1, 0]]) == [1, 2, 0]\ntopo_order(2, [[0, 1], [1, 0]]) == []",
+ "tests": [
+  {
+   "args": [
+    3,
+    [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "expected": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "args": [
+    2,
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    0,
+    []
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    4,
+    []
+   ],
+   "expected": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "args": [
+    4,
+    [
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   ],
+   "expected": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    3,
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "expected": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "args": [
+    5,
+    [
+     [
+      4,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "expected": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "args": [
+    3,
+    [
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    6,
+    [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ],
+   "expected": [
+    4,
+    5,
+    0,
+    2,
+    3,
+    1
+   ]
+  }
+ ],
+ "reference": "import heapq\n\ndef topo_order(n, edges):\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for a, b in edges:\n        adj[a].append(b)\n        indeg[b] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    out = []\n    while heap:\n        x = heapq.heappop(heap)\n        out.append(x)\n        for y in adj[x]:\n            indeg[y] -= 1\n            if indeg[y] == 0:\n                heapq.heappush(heap, y)\n    return out if len(out) == n else []\n"
+}

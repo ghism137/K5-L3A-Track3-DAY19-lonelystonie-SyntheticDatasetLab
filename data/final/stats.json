@@ -1,0 +1,12 @@
+{
+ "runs": 280,
+ "kept": 259,
+ "kept_first_try": 240,
+ "kept_after_repair": 19,
+ "rejected": 21,
+ "pairs": 27,
+ "pairs_first_try": 8,
+ "pairs_repair": 19,
+ "tasks_with_a_kept_sample": 35,
+ "tasks": 35
+}

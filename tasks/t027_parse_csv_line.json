@@ -1,0 +1,130 @@
+{
+ "id": "t027_parse_csv_line",
+ "categories": [
+  "parsing"
+ ],
+ "entry_point": "parse_csv_line",
+ "prompt": "Write a Python function `parse_csv_line(line)` that splits one CSV line into a list of field strings. Fields are separated by commas. A field may be wrapped in double quotes; inside a quoted field, commas are ordinary characters and a doubled quote (\"\") stands for one literal quote. The surrounding quotes are removed. Do NOT strip whitespace. An empty line gives [\"\"] (one empty field).\n\nExamples:\nparse_csv_line('a,b,c') == ['a', 'b', 'c']\nparse_csv_line('\"a,b\",c') == ['a,b', 'c']",
+ "tests": [
+  {
+   "args": [
+    "a,b,c"
+   ],
+   "expected": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "args": [
+    "\"a,b\",c"
+   ],
+   "expected": [
+    "a,b",
+    "c"
+   ]
+  },
+  {
+   "args": [
+    "\"say \"\"hi\"\"\",x"
+   ],
+   "expected": [
+    "say \"hi\"",
+    "x"
+   ]
+  },
+  {
+   "args": [
+    ""
+   ],
+   "expected": [
+    ""
+   ]
+  },
+  {
+   "args": [
+    ",,"
+   ],
+   "expected": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "args": [
+    "\"\",a"
+   ],
+   "expected": [
+    "",
+    "a"
+   ]
+  },
+  {
+   "args": [
+    " a , b "
+   ],
+   "expected": [
+    " a ",
+    " b "
+   ]
+  },
+  {
+   "args": [
+    "\"a\"\"b\""
+   ],
+   "expected": [
+    "a\"b"
+   ]
+  },
+  {
+   "args": [
+    "\"x,y,z\""
+   ],
+   "expected": [
+    "x,y,z"
+   ]
+  },
+  {
+   "args": [
+    "a,\"b,c\",d,\"e \"\"f\"\" g\""
+   ],
+   "expected": [
+    "a",
+    "b,c",
+    "d",
+    "e \"f\" g"
+   ]
+  },
+  {
+   "args": [
+    "a.b,c:d"
+   ],
+   "expected": [
+    "a.b",
+    "c:d"
+   ]
+  },
+  {
+   "args": [
+    "\"x:y, z.\",w"
+   ],
+   "expected": [
+    "x:y, z.",
+    "w"
+   ]
+  },
+  {
+   "args": [
+    "1.5,2:30,\"a;b\""
+   ],
+   "expected": [
+    "1.5",
+    "2:30",
+    "a;b"
+   ]
+  }
+ ],
+ "reference": "def parse_csv_line(line):\n    out, cur, inq, i = [], [], False, 0\n    while i < len(line):\n        c = line[i]\n        if inq:\n            if c == '\"':\n                if i + 1 < len(line) and line[i + 1] == '\"':\n                    cur.append('\"'); i += 1\n                else:\n                    inq = False\n            else:\n                cur.append(c)\n        else:\n            if c == '\"': inq = True\n            elif c == ',': out.append(''.join(cur)); cur = []\n            else: cur.append(c)\n        i += 1\n    out.append(''.join(cur))\n    return out\n"
+}

@@ -1,0 +1,105 @@
+{
+ "id": "t028_wrap_text",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "wrap_text",
+ "prompt": "Write a Python function `wrap_text(text, width)` that wraps `text` greedily into lines of at most `width` characters. Split `text` on any whitespace into words; put as many words as fit on each line, joined by a single space. A word longer than `width` is placed on a line by itself and is NOT broken. Return the list of lines (no trailing spaces). Empty or whitespace-only text gives [].\n\nExamples:\nwrap_text(\"the quick brown fox\", 10) == [\"the quick\", \"brown fox\"]\nwrap_text(\"\", 5) == []",
+ "tests": [
+  {
+   "args": [
+    "the quick brown fox",
+    10
+   ],
+   "expected": [
+    "the quick",
+    "brown fox"
+   ]
+  },
+  {
+   "args": [
+    "",
+    5
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    "   ",
+    5
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    "a b c d e",
+    3
+   ],
+   "expected": [
+    "a b",
+    "c d",
+    "e"
+   ]
+  },
+  {
+   "args": [
+    "extraordinarily long word",
+    5
+   ],
+   "expected": [
+    "extraordinarily",
+    "long",
+    "word"
+   ]
+  },
+  {
+   "args": [
+    "one two",
+    7
+   ],
+   "expected": [
+    "one two"
+   ]
+  },
+  {
+   "args": [
+    "one two",
+    6
+   ],
+   "expected": [
+    "one",
+    "two"
+   ]
+  },
+  {
+   "args": [
+    "aaa  bbb\tccc\nddd",
+    7
+   ],
+   "expected": [
+    "aaa bbb",
+    "ccc ddd"
+   ]
+  },
+  {
+   "args": [
+    "x",
+    1
+   ],
+   "expected": [
+    "x"
+   ]
+  },
+  {
+   "args": [
+    "ab cd ef",
+    5
+   ],
+   "expected": [
+    "ab cd",
+    "ef"
+   ]
+  }
+ ],
+ "reference": "def wrap_text(text, width):\n    lines, cur = [], ''\n    for w in text.split():\n        if not cur:\n            cur = w\n        elif len(cur) + 1 + len(w) <= width:\n            cur += ' ' + w\n        else:\n            lines.append(cur)\n            cur = w\n    if cur:\n        lines.append(cur)\n    return lines\n"
+}

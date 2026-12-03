@@ -1,0 +1,90 @@
+{
+ "id": "t029_eval_expr",
+ "categories": [
+  "parsing",
+  "math"
+ ],
+ "entry_point": "eval_expr",
+ "prompt": "Write a Python function `eval_expr(s)` that evaluates an arithmetic expression string and returns a float. Supported: non-negative numbers (integers or decimals like 1.5), the binary operators + - * / with the usual precedence (* and / before + and -) and left-to-right associativity, parentheses, spaces anywhere, and unary minus/plus (for example \"-3\", \"--3\", \"-(1+2)\", \"2*-3\"). `/` is true division. The expression is always valid and never divides by zero.\n\nExamples:\neval_expr(\"1+2*3\") == 7.0\neval_expr(\"-(1+2)\") == -3.0",
+ "tests": [
+  {
+   "args": [
+    "1+2*3"
+   ],
+   "expected": 7.0
+  },
+  {
+   "args": [
+    "(1+2)*3"
+   ],
+   "expected": 9.0
+  },
+  {
+   "args": [
+    "-2*-3"
+   ],
+   "expected": 6.0
+  },
+  {
+   "args": [
+    "10/4"
+   ],
+   "expected": 2.5
+  },
+  {
+   "args": [
+    "2*(3+4)-5/(1+1)"
+   ],
+   "expected": 11.5
+  },
+  {
+   "args": [
+    " 7 "
+   ],
+   "expected": 7.0
+  },
+  {
+   "args": [
+    "--3"
+   ],
+   "expected": 3.0
+  },
+  {
+   "args": [
+    "1-2-3"
+   ],
+   "expected": -4.0
+  },
+  {
+   "args": [
+    "8/2/2"
+   ],
+   "expected": 2.0
+  },
+  {
+   "args": [
+    "-(1+2)"
+   ],
+   "expected": -3.0
+  },
+  {
+   "args": [
+    "2*3+4*5"
+   ],
+   "expected": 26.0
+  },
+  {
+   "args": [
+    "1.5*2"
+   ],
+   "expected": 3.0
+  },
+  {
+   "args": [
+    "2*-3"
+   ],
+   "expected": -6.0
+  }
+ ],
+ "reference": "import re\n\ndef eval_expr(s):\n    toks = re.findall(r'\\d+\\.?\\d*|\\.\\d+|[()+\\-*/]', s)\n    pos = [0]\n    def peek():\n        return toks[pos[0]] if pos[0] < len(toks) else None\n    def nxt():\n        t = toks[pos[0]]; pos[0] += 1; return t\n    def expr():\n        v = term()\n        while peek() in ('+', '-'):\n            op = nxt(); r = term()\n            v = v + r if op == '+' else v - r\n        return v\n    def term():\n        v = factor()\n        while peek() in ('*', '/'):\n            op = nxt(); r = factor()\n            v = v * r if op == '*' else v / r\n        return v\n    def factor():\n        t = nxt()\n        if t == '-': return -factor()\n        if t == '+': return factor()\n        if t == '(':\n            v = expr(); nxt(); return v\n        return float(t)\n    return expr()\n"
+}

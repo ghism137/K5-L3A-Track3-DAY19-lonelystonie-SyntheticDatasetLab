@@ -1,0 +1,73 @@
+{
+ "id": "t022_count_islands",
+ "categories": [
+  "graph"
+ ],
+ "entry_point": "count_islands",
+ "prompt": "Write a Python function `count_islands(grid)` where `grid` is a list of equal-length strings made of '1' (land) and '0' (water). Return the number of islands: groups of land cells connected horizontally or vertically (not diagonally). An empty grid has 0 islands.\n\nExamples:\ncount_islands([\"110\", \"010\", \"001\"]) == 2\ncount_islands([]) == 0",
+ "tests": [
+  {
+   "args": [
+    [
+     "110",
+     "010",
+     "001"
+    ]
+   ],
+   "expected": 2
+  },
+  {
+   "args": [
+    []
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    [
+     "000"
+    ]
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    [
+     "111",
+     "111"
+    ]
+   ],
+   "expected": 1
+  },
+  {
+   "args": [
+    [
+     "101",
+     "010",
+     "101"
+    ]
+   ],
+   "expected": 5
+  },
+  {
+   "args": [
+    [
+     "1"
+    ]
+   ],
+   "expected": 1
+  },
+  {
+   "args": [
+    [
+     "11011",
+     "11011",
+     "00100",
+     "00011"
+    ]
+   ],
+   "expected": 4
+  }
+ ],
+ "reference": "def count_islands(grid):\n    if not grid: return 0\n    h, w = len(grid), len(grid[0])\n    seen = set()\n    n = 0\n    for i in range(h):\n        for j in range(w):\n            if grid[i][j] == '1' and (i, j) not in seen:\n                n += 1\n                stack = [(i, j)]\n                seen.add((i, j))\n                while stack:\n                    a, b = stack.pop()\n                    for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        x, y = a + da, b + db\n                        if 0 <= x < h and 0 <= y < w and grid[x][y] == '1' and (x, y) not in seen:\n                            seen.add((x, y)); stack.append((x, y))\n    return n\n"
+}

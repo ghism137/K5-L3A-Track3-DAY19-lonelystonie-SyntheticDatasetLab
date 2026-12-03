@@ -1,0 +1,60 @@
+{
+ "id": "t010_roman_to_int",
+ "categories": [
+  "math",
+  "parsing"
+ ],
+ "entry_point": "roman_to_int",
+ "prompt": "Write a Python function `roman_to_int(s)` that converts a valid Roman numeral (I, V, X, L, C, D, M, with subtractive forms like IV and IX) to an integer.\n\nExamples:\nroman_to_int(\"III\") == 3\nroman_to_int(\"MCMXCIV\") == 1994",
+ "tests": [
+  {
+   "args": [
+    "III"
+   ],
+   "expected": 3
+  },
+  {
+   "args": [
+    "MCMXCIV"
+   ],
+   "expected": 1994
+  },
+  {
+   "args": [
+    "IV"
+   ],
+   "expected": 4
+  },
+  {
+   "args": [
+    "IX"
+   ],
+   "expected": 9
+  },
+  {
+   "args": [
+    "LVIII"
+   ],
+   "expected": 58
+  },
+  {
+   "args": [
+    "XL"
+   ],
+   "expected": 40
+  },
+  {
+   "args": [
+    "CDXLIV"
+   ],
+   "expected": 444
+  },
+  {
+   "args": [
+    "MMXXIV"
+   ],
+   "expected": 2024
+  }
+ ],
+ "reference": "def roman_to_int(s):\n    v = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    t = 0\n    for i, c in enumerate(s):\n        if i + 1 < len(s) and v[c] < v[s[i + 1]]: t -= v[c]\n        else: t += v[c]\n    return t\n"
+}

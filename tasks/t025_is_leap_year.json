@@ -1,0 +1,59 @@
+{
+ "id": "t025_is_leap_year",
+ "categories": [
+  "math"
+ ],
+ "entry_point": "is_leap_year",
+ "prompt": "Write a Python function `is_leap_year(y)` that returns True if year `y` (a positive integer) is a leap year in the Gregorian calendar: divisible by 4, except years divisible by 100 are not leap unless they are also divisible by 400.\n\nExamples:\nis_leap_year(2024) == True\nis_leap_year(1900) == False",
+ "tests": [
+  {
+   "args": [
+    2024
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    1900
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    2000
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    2023
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    1
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    4
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    2100
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    1600
+   ],
+   "expected": true
+  }
+ ],
+ "reference": "def is_leap_year(y):\n    return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)\n"
+}

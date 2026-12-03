@@ -1,0 +1,88 @@
+{
+ "id": "t030_version_compare",
+ "categories": [
+  "parsing"
+ ],
+ "entry_point": "version_compare",
+ "prompt": "Write a Python function `version_compare(a, b)` that compares two version strings and returns -1 if a < b, 0 if equal, 1 if a > b. A version is dot-separated non-negative integers, optionally followed by \"-\" and a suffix (for example \"1.2.3\" or \"1.0.0-rc1\"). Rules: compare the numeric parts as INTEGERS (so \"1.2.10\" > \"1.2.9\" and \"01\" equals \"1\"); a missing part counts as 0 (so \"1.0\" equals \"1.0.0\"); if the numeric parts are equal, a version WITH a suffix is lower than one without; if both have suffixes, compare the suffixes as plain strings.\n\nExamples:\nversion_compare(\"1.2.10\", \"1.2.9\") == 1\nversion_compare(\"1.0\", \"1.0.0\") == 0",
+ "tests": [
+  {
+   "args": [
+    "1.2.10",
+    "1.2.9"
+   ],
+   "expected": 1
+  },
+  {
+   "args": [
+    "1.0",
+    "1.0.0"
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    "1.0.0-rc",
+    "1.0.0"
+   ],
+   "expected": -1
+  },
+  {
+   "args": [
+    "1.0.0-alpha",
+    "1.0.0-beta"
+   ],
+   "expected": -1
+  },
+  {
+   "args": [
+    "2",
+    "10"
+   ],
+   "expected": -1
+  },
+  {
+   "args": [
+    "1.0.1",
+    "1.0"
+   ],
+   "expected": 1
+  },
+  {
+   "args": [
+    "0.1",
+    "0.01"
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    "1.0-rc",
+    "1.0.0-rc"
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    "1.0.0",
+    "1.0.0-rc"
+   ],
+   "expected": 1
+  },
+  {
+   "args": [
+    "3.4.5",
+    "3.4.5"
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    "1.10",
+    "1.9.9"
+   ],
+   "expected": 1
+  }
+ ],
+ "reference": "def version_compare(a, b):\n    def parse(v):\n        main, _, pre = v.partition('-')\n        return [int(x) for x in main.split('.')], pre\n    na, pa = parse(a)\n    nb, pb = parse(b)\n    n = max(len(na), len(nb))\n    na += [0] * (n - len(na))\n    nb += [0] * (n - len(nb))\n    if na != nb:\n        return -1 if na < nb else 1\n    if pa == pb:\n        return 0\n    if pa == '':\n        return 1\n    if pb == '':\n        return -1\n    return -1 if pa < pb else 1\n"
+}

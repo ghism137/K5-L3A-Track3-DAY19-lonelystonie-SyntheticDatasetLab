@@ -1,0 +1,124 @@
+{
+ "id": "t019_top_k_frequent",
+ "categories": [
+  "data-structure"
+ ],
+ "entry_point": "top_k_frequent",
+ "prompt": "Write a Python function `top_k_frequent(nums, k)` that returns the `k` most frequent integers in `nums`, ordered by frequency (highest first); ties are broken by the smaller integer first. If there are fewer than k distinct values, return all of them.\n\nExamples:\ntop_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]\ntop_k_frequent([4, 4, 5, 5], 1) == [4]",
+ "tests": [
+  {
+   "args": [
+    [
+     1,
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    2
+   ],
+   "expected": [
+    1,
+    2
+   ]
+  },
+  {
+   "args": [
+    [
+     4,
+     4,
+     5,
+     5
+    ],
+    1
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "args": [
+    [],
+    3
+   ],
+   "expected": []
+  },
+  {
+   "args": [
+    [
+     7
+    ],
+    5
+   ],
+   "expected": [
+    7
+   ]
+  },
+  {
+   "args": [
+    [
+     3,
+     1,
+     2
+    ],
+    2
+   ],
+   "expected": [
+    1,
+    2
+   ]
+  },
+  {
+   "args": [
+    [
+     -1,
+     -1,
+     2,
+     2,
+     0
+    ],
+    2
+   ],
+   "expected": [
+    -1,
+    2
+   ]
+  },
+  {
+   "args": [
+    [
+     5,
+     5,
+     5,
+     1,
+     1,
+     2
+    ],
+    3
+   ],
+   "expected": [
+    5,
+    1,
+    2
+   ]
+  },
+  {
+   "args": [
+    [
+     5,
+     3,
+     5,
+     3,
+     1
+    ],
+    2
+   ],
+   "expected": [
+    3,
+    5
+   ]
+  }
+ ],
+ "reference": "from collections import Counter\n\ndef top_k_frequent(nums, k):\n    c = Counter(nums)\n    return [x for x, _ in sorted(c.items(), key=lambda p: (-p[1], p[0]))[:k]]\n"
+}

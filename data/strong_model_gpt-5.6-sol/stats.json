@@ -1,0 +1,38 @@
+{
+ "runs": 16,
+ "pass": 16,
+ "fail": 0,
+ "tasks": 4,
+ "all_pass": 4,
+ "all_fail": 0,
+ "mixed": 0,
+ "pairs": 0,
+ "fail_reasons": {},
+ "fail_kinds": {},
+ "by_category": {
+  "math": {
+   "tasks": 2,
+   "runs": 8,
+   "pass": 8,
+   "all_pass": 2,
+   "all_fail": 0,
+   "mixed": 0
+  },
+  "data-structure": {
+   "tasks": 1,
+   "runs": 4,
+   "pass": 4,
+   "all_pass": 1,
+   "all_fail": 0,
+   "mixed": 0
+  },
+  "parsing": {
+   "tasks": 2,
+   "runs": 8,
+   "pass": 8,
+   "all_pass": 2,
+   "all_fail": 0,
+   "mixed": 0
+  }
+ }
+}

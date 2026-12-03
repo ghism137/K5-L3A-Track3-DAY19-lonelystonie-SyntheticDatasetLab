@@ -1,0 +1,67 @@
+{
+ "id": "t011_caesar_shift",
+ "categories": [
+  "text"
+ ],
+ "entry_point": "caesar_shift",
+ "prompt": "Write a Python function `caesar_shift(s, k)` that shifts every English letter in `s` forward by `k` positions in the alphabet, wrapping around (z -> a). Case is preserved, non-letters are unchanged. `k` may be negative or larger than 26.\n\nExamples:\ncaesar_shift(\"abc\", 1) == \"bcd\"\ncaesar_shift(\"Hello, World!\", 3) == \"Khoor, Zruog!\"",
+ "tests": [
+  {
+   "args": [
+    "abc",
+    1
+   ],
+   "expected": "bcd"
+  },
+  {
+   "args": [
+    "Hello, World!",
+    3
+   ],
+   "expected": "Khoor, Zruog!"
+  },
+  {
+   "args": [
+    "xyz",
+    3
+   ],
+   "expected": "abc"
+  },
+  {
+   "args": [
+    "abc",
+    -1
+   ],
+   "expected": "zab"
+  },
+  {
+   "args": [
+    "abc",
+    27
+   ],
+   "expected": "bcd"
+  },
+  {
+   "args": [
+    "Zz",
+    1
+   ],
+   "expected": "Aa"
+  },
+  {
+   "args": [
+    "",
+    5
+   ],
+   "expected": ""
+  },
+  {
+   "args": [
+    "a1 b2",
+    -30
+   ],
+   "expected": "w1 x2"
+  }
+ ],
+ "reference": "def caesar_shift(s, k):\n    out = []\n    for c in s:\n        if 'a' <= c <= 'z': out.append(chr((ord(c) - 97 + k) % 26 + 97))\n        elif 'A' <= c <= 'Z': out.append(chr((ord(c) - 65 + k) % 26 + 65))\n        else: out.append(c)\n    return ''.join(out)\n"
+}

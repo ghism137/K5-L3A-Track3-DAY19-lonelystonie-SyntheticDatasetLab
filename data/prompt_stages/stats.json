@@ -1,0 +1,58 @@
+{
+ "runs": 80,
+ "pass": 34,
+ "fail": 46,
+ "tasks": 10,
+ "all_pass": 1,
+ "all_fail": 3,
+ "mixed": 6,
+ "pairs": 6,
+ "fail_reasons": {
+  "wrong_answer": 34,
+  "syntax_error": 2,
+  "exception": 8,
+  "import_error": 2
+ },
+ "fail_kinds": {
+  "wrong_answer": 34,
+  "syntax_error": 2,
+  "IndexError": 5,
+  "import_error": 2,
+  "ValueError": 1,
+  "TypeError": 2
+ },
+ "by_category": {
+  "data-structure": {
+   "tasks": 2,
+   "runs": 16,
+   "pass": 8,
+   "all_pass": 1,
+   "all_fail": 1,
+   "mixed": 0
+  },
+  "text": {
+   "tasks": 2,
+   "runs": 16,
+   "pass": 9,
+   "all_pass": 0,
+   "all_fail": 0,
+   "mixed": 2
+  },
+  "math": {
+   "tasks": 4,
+   "runs": 32,
+   "pass": 10,
+   "all_pass": 0,
+   "all_fail": 2,
+   "mixed": 2
+  },
+  "parsing": {
+   "tasks": 3,
+   "runs": 24,
+   "pass": 7,
+   "all_pass": 0,
+   "all_fail": 1,
+   "mixed": 2
+  }
+ }
+}
